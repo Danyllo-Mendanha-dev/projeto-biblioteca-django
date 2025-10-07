@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Novo Empréstimo | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-plus-circle"></i> Registrar Empréstimo</h6>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="form-group">
+                {# CORREÇÃO AQUI: Usando 'form.exemplar' no lugar de 'form.livro' #}
+                <label for="{{ form.exemplar.id_for_label }}">Exemplar (apenas disponíveis):</label>
+                {{ form.exemplar }}
+                <small class="form-text text-muted">Apenas exemplares com status "Disponível" são listados.</small>
+                {{ form.exemplar.errors }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.leitor.id_for_label }}">Leitor:</label>
+                {{ form.leitor }}
+                {{ form.leitor.errors }}
+            </div>
+
+            <div class="card-footer text-center bg-white px-0">
+                <a href="{% url 'emprestimo_list' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar Empréstimo</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

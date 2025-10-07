@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Gerenciar Empréstimos | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+        <h6 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-exchange-alt"></i> Gerenciamento de Empréstimos
+        </h6>
+        <a href="{% url 'cadastrar_emprestimo' %}" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus-circle"></i> Novo Empréstimo
+        </a>
+    </div>
+    <div class="card-body">
+        <ul class="nav nav-tabs mb-3">
+            <li class="nav-item">
+                <a class="nav-link {% if aba_selecionada == 'andamento' %}active{% endif %}" href="?aba=andamento">Em Andamento ({{ count_andamento }})</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if aba_selecionada == 'atrasados' %}active{% endif %}" href="?aba=atrasados">Atrasados ({{ count_atrasados }})</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if aba_selecionada == 'historico' %}active{% endif %}" href="?aba=historico">Histórico ({{ count_historico }})</a>
+            </li>
+        </ul>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Obra</th>
+                        <th>Leitor</th>
+                        <th>Data Empréstimo</th>
+                        <th>Previsão Devolução</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emprestimo in emprestimos %}
+                    <tr>
+                        <td>{{ emprestimo.exemplar.livro.nome }} (Pat. {{ emprestimo.exemplar.numero_patrimonio }})</td>
+                        <td>{{ emprestimo.leitor.nome }}</td>
+                        <td>{{ emprestimo.data_emprestimo|date:"d/m/Y" }}</td>
+                        <td>{{ emprestimo.data_devolucao_prevista|date:"d/m/Y" }}</td>
+                        <td class="text-center">
+                            {% if emprestimo.status != 'devolvido' %}
+                            <a href="{% url 'atualizar_emprestimo' emprestimo.pk %}" class="btn btn-success btn-sm" title="Registrar Devolução"><i class="fas fa-undo-alt"></i></a>
+                            {% endif %}
+                            <a href="{% url 'excluir_emprestimo' emprestimo.pk %}" class="btn btn-danger btn-sm" title="Excluir Registro"><i class="fas fa-trash-alt"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">Nenhum empréstimo encontrado nesta categoria.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Devolução | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-success"><i class="fas fa-undo-alt"></i> Confirmar Devolução</h6></div>
+            <div class="card-body">
+                <div class="alert alert-success" role="alert">
+                    <h4 class="alert-heading">Atenção!</h4>
+                    <p>Você confirma a devolução do livro <strong>"{{ emprestimo.exemplar.livro.nome }}"</strong> (Pat. {{ emprestimo.exemplar.numero_patrimonio }}) pelo leitor <strong>"{{ emprestimo.leitor.nome }}"</strong>?</p>
+                    <hr>
+                    <p class="mb-0">Esta ação irá marcar o empréstimo como 'Devolvido' e o exemplar como 'Disponível'.</p>
+                </div>
+            </div>
+            <div class="card-footer text-center bg-white">
+                <form method="POST">
+                    {% csrf_token %}
+                    <a href="{% url 'emprestimo_list' %}" class="btn btn-secondary"><i class="fas fa-times"></i> Cancelar</a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Sim, Confirmar Devolução</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

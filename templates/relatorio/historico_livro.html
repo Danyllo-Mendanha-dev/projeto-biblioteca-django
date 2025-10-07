@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatório: Histórico por Obra | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-history"></i> Relatório: Histórico de Empréstimos por Obra
+        </h6>
+    </div>
+
+    <div class="card-body">
+        <form method="GET" action="{% url 'relatorio_historico_livro' %}" class="mb-4 p-3 border rounded bg-light">
+            <div class="form-group">
+                <label for="livro_id"><strong>Selecione uma Obra para ver o histórico:</strong></label>
+                <div class="input-group">
+                    <select name="livro_id" id="livro_id" class="form-control">
+                        <option value="">---------</option>
+                        {% for livro in todos_livros %}
+                            <option value="{{ livro.pk }}" {% if livro_selecionado.pk == livro.pk %}selected{% endif %}>
+                                {{ livro.nome }} 
+                                ({% for autor in livro.autores.all %}{{ autor.nome }}{% if not forloop.last %}, {% endif %}{% endfor %})
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary">Gerar Histórico</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        {% if livro_selecionado %}
+            <hr>
+            <h4 class="mb-3">Histórico para a obra: <em>{{ livro_selecionado.nome }}</em></h4>
+
+            {% if emprestimos %}
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Exemplar (Patrimônio)</th>
+                            <th>Leitor</th>
+                            <th>Data do Empréstimo</th>
+                            <th>Data da Devolução</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emprestimo in emprestimos %}
+                        <tr>
+                            <td>{{ emprestimo.exemplar.numero_patrimonio }}</td>
+                            <td>{{ emprestimo.leitor.nome }}</td>
+                            <td>{{ emprestimo.data_emprestimo|date:"d/m/Y" }}</td>
+                            <td>{{ emprestimo.data_devolucao_real|date:"d/m/Y"|default:"Não devolvido" }}</td>
+                            <td>{{ emprestimo.get_status_display }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="alert alert-info">Nenhum exemplar desta obra foi emprestado ainda.</div>
+            {% endif %}
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

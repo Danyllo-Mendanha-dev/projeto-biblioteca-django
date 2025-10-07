@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if form.instance.pk %}Editar Exemplar{% else %}Cadastrar Exemplar{% endif %} | Biblioteca{% endblock %}
+
+{% block content %}
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">
+            {% if form.instance.pk %}<i class="fas fa-edit"></i> Editar Exemplar{% else %}<i class="fas fa-book-medical"></i> Cadastrar Exemplar{% endif %}
+        </h6>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.livro.label_tag }}
+                {{ form.livro }}
+                {{ form.livro.errors }}
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">{{ form.numero_patrimonio.label_tag }}{{ form.numero_patrimonio }}{{ form.numero_patrimonio.errors }}</div>
+                <div class="form-group col-md-6">{{ form.localizacao.label_tag }}{{ form.localizacao }}{{ form.localizacao.errors }}</div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">{{ form.data_aquisicao.label_tag }}{{ form.data_aquisicao }}{{ form.data_aquisicao.errors }}</div>
+                <div class="form-group col-md-6">{{ form.status.label_tag }}{{ form.status }}{{ form.status.errors }}</div>
+            </div>
+            <div class="card-footer text-center bg-white px-0">
+                <a href="{% url 'exemplar_list' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
